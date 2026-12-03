@@ -10,31 +10,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Simple scroll animation for header - ONLY on home page
+    // Simple scroll animation for header
     const header = document.querySelector('.header');
-    if (currentPath === 'index.html' || currentPath === '') {
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                header.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
-                header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
-                header.style.position = 'fixed';
-            } else {
-                header.style.backgroundColor = 'transparent';
-                header.style.boxShadow = 'none';
-                header.style.position = 'absolute';
-            }
-        });
-    } else {
-        // For all other pages, ensure it sticks to the top if you want sticky behavior
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                header.style.position = 'fixed';
-                header.style.width = '100%';
-            } else {
-                header.style.position = 'relative';
-            }
-        });
-    }
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            header.style.position = 'fixed';
+            header.style.width = '100%';
+        } else {
+            header.style.position = 'relative';
+        }
+    });
 
     // Mobile Menu Implementation
     const headerContainer = document.querySelector('.header .container');
@@ -168,7 +153,6 @@ document.addEventListener('DOMContentLoaded', () => {
             } else {
                 mobileBtn.innerHTML = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6H20M4 12H20M4 18H20"/></svg>';
                 document.body.style.overflow = '';
-                if (mainHeader && window.scrollY <= 50) mainHeader.style.backgroundColor = 'transparent';
             }
         });
 
@@ -178,8 +162,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 mobileMenu.classList.remove('active');
                 mobileBtn.innerHTML = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6H20M4 12H20M4 18H20"/></svg>';
                 document.body.style.overflow = '';
-                const mainHeader = document.querySelector('.header');
-                if (mainHeader && window.scrollY <= 50) mainHeader.style.backgroundColor = 'transparent';
             }
         });
     }
